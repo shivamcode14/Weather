@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1633" />
+    <title>Weatherly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Weatherly home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="sun-dot"></span>
+            <span class="cloud"></span>
+          </span>
+          <span>Weatherly</span>
+        </a>
+
+        <form id="search-form" class="search-form" role="search">
+          <label class="sr-only" for="city-input">Search city</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input
+            id="city-input"
+            name="city"
+            type="search"
+            placeholder="Search city..."
+            autocomplete="off"
+          />
+          <button id="search-button" type="submit">Search</button>
+        </form>
+      </header>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <section id="weather-content" class="weather-content" aria-label="Weather information">
+        <article id="current-card" class="current-card">
+          <div class="current-heading">
+            <div>
+              <p class="eyebrow">Current weather</p>
+              <h1 id="city-name">Your city</h1>
+            </div>
+            <time id="current-date"></time>
+          </div>
+
+          <div class="current-main">
+            <div class="temperature-wrap">
+              <div id="current-icon" class="weather-icon" aria-hidden="true"></div>
+              <p id="current-temperature" class="temperature">--<sup>&deg;</sup></p>
+            </div>
+            <div class="condition-wrap">
+              <p id="current-condition" class="condition">Loading</p>
+              <p id="feels-like" class="feels-like">Set your location</p>
+            </div>
+          </div>
+
+          <dl class="weather-details">
+            <div>
+              <dt>Humidity</dt>
+              <dd id="humidity">--%</dd>
+            </div>
+            <div>
+              <dt>Wind speed</dt>
+              <dd id="wind-speed">-- km/h</dd>
+            </div>
+            <div>
+              <dt>Precipitation</dt>
+              <dd id="precipitation">-- mm</dd>
+            </div>
+          </dl>
+        </article>
+
+        <aside class="forecast-panel" aria-label="Five day forecast">
+          <div class="forecast-heading">
+            <h2>5-day forecast</h2>
+            <span id="forecast-location">Local forecast</span>
+          </div>
+          <div id="forecast-grid" class="forecast-grid"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
